@@ -2,50 +2,33 @@
 
 ## Hi, I'm Tisa 👋
 
-I'm a **full-stack engineer**. On the backend I build reliable, concurrent systems with **Go, Rust, PostgreSQL and Redis**; on the frontend I ship web apps with **Next.js, React and TypeScript**, and I've taken
-AI-powered products from idea to production. I care about software that is **tested, measured, and honest
-about its trade-offs**.
+**Backend engineer: I build reliable webhook and job systems in Rust and Go, and ship them tested.**
 
-## ⭐ Featured work
+Every project below is released, runs with one command, and has been publicly code-reviewed by experienced engineers on the Rust and Go forums. I care about software that is tested, measured, and honest about its trade-offs.
 
-### [GoFlow](https://github.com/webdomain0126/goflow): distributed job processing engine in Go
+## 📌 At a glance
 
-A background-job system: jobs come in through a REST API, are stored in PostgreSQL, and are run concurrently by a pool of workers that can be spread across many machines.
+- **HookForge (Rust):** webhook delivery service. Signed payloads, retries, crash recovery. [v0.1.0 released](https://github.com/webdomain0126/hookforge/releases) · Docker image · tested in CI against PostgreSQL 18 · [public code review on the Rust forum](https://users.rust-lang.org/t/feedback-wanted-hookforge-a-webhook-delivery-service-tokio-axum-sqlx-postgres/143990)
+- **GoFlow (Go):** distributed job engine. **120+ tests** with the race detector, **~2,900 jobs/sec** benchmarked. [v0.1.0 released](https://github.com/webdomain0126/goflow/releases) · [public code review on the Go forum](https://forum.golangbridge.org/t/feedback-wanted-goflow-a-distributed-job-engine-postgresql-skip-locked-redis-worker-pool/43019)
+- **Client work:** backend for an AI restaurant growth platform used by UK restaurants ([hungrin.com](https://hungrin.com))
+- **Stack:** Rust · Go · PostgreSQL · Redis · Docker · Next.js · TypeScript · GitHub Actions
 
-- **Safe concurrent claiming** with `SELECT … FOR UPDATE SKIP LOCKED`: many workers, one queue, no job ever claimed twice (proven by a 20-goroutine race test)
-- **Worker pool** with goroutines and channels, leases, heartbeats, crash recovery and graceful shutdown
-- **Retries** with exponential backoff and jitter; priorities and scheduled jobs
-- **Redis** for instant wake-ups, cross-worker rate limiting and a live worker registry, with graceful fallback when Redis is down
-- **120+ tests** (unit, integration, end-to-end) in GitHub Actions CI with the race detector · ~2,900 jobs/sec benchmarked · Docker · Prometheus metrics
+## ⭐ Flagship work
 
-**Stack:** Go · PostgreSQL · Redis · Docker · GitHub Actions
+| Project | What it is |
+|---|---|
+| [**HookForge**](https://github.com/webdomain0126/hookforge) | Your app sends an event; HookForge signs it (HMAC-SHA256), delivers it, and retries with exponential backoff until it succeeds or is marked dead after 5 attempts. Workers share one queue with `FOR UPDATE SKIP LOCKED`; leases and a reaper recover jobs from crashed workers. Per-endpoint rate limits, request size limits, graceful shutdown, automatic migrations. **Run it:** `docker compose up` or [download for Windows](https://github.com/webdomain0126/hookforge/releases). *Rust · Tokio · Axum · SQLx · PostgreSQL* |
+| [**GoFlow**](https://github.com/webdomain0126/goflow) | Background jobs through a REST API: stored in PostgreSQL, run by worker pools across many machines. Priorities, scheduled jobs, retries with jitter, heartbeats and crash recovery. Redis for instant wake-ups and rate limiting, and it keeps working when Redis is down. Prometheus metrics. **Run it:** `docker compose up` or [download for Windows](https://github.com/webdomain0126/goflow/releases). *Go · PostgreSQL · Redis · Docker* |
+| **Hungrin** (client work) | Backend for an AI restaurant growth platform: REST API, MongoDB to PostgreSQL migration, authentication, a live dashboard, and an AI chat grounded in each restaurant's own data. **Live:** [hungrin.com](https://hungrin.com) |
+| [**Suomen Polku**](https://github.com/webdomain0126/suomen-polku) | Finnish course for Bangladeshi learners, with lessons in Finnish, Bangla and English. Custom JWT auth and progress tracking. **Live:** [suomen-polku-app.vercel.app](https://suomen-polku-app.vercel.app). *Next.js · TypeScript · Prisma · PostgreSQL* |
 
-### [HookForge](https://github.com/webdomain0126/hookforge): reliable webhook delivery in Rust
+**Also here:** [snowflake-data-engineering-pipeline](https://github.com/webdomain0126/snowflake-data-engineering-pipeline) (Python ETL), [crypto-ai-dashboard](https://github.com/webdomain0126/crypto-ai-dashboard) (AI crypto analytics), [fastapi-flask-crud-journey](https://github.com/webdomain0126/fastapi-flask-crud-journey) (REST CRUD APIs).
 
-An app sends a message and a receiver URL; HookForge stores it, signs it, delivers it, and retries until it succeeds or gives up.
+## 🎯 What makes my work different
 
-- **Concurrent workers** claiming with `FOR UPDATE SKIP LOCKED`, plus lease-based crash recovery with a reaper
-- **HMAC-SHA256 signed payloads** with timestamps, so receivers can reject forged or replayed messages
-- **Exponential backoff**, marked dead after 5 attempts, with a full attempt log
-- **Per-endpoint rate limits** and graceful shutdown
-- **GitHub Actions CI:** migrations on a fresh PostgreSQL, build and tests on every push
+Integrations fail in boring ways: the other side is slow, down, or sends the same thing twice. I design for those cases first: retries with backoff, idempotency, signed messages, size limits, and a clear record of every attempt. Then I ask for public review and fix what reviewers find.
 
-**Stack:** Rust · Tokio · Axum · SQLx · PostgreSQL · GitHub Actions
-
-### Hungrin: AI restaurant growth platform (client work)
-
-I built the backend for a platform used by UK restaurants: REST API, a MongoDB to PostgreSQL migration, authentication, a live dashboard, and an AI chat grounded in each restaurant's own data.
-
-**Live:** [hungrin.com](https://hungrin.com)
-
-### More projects
-
-- **[suomen-polku](https://github.com/webdomain0126/suomen-polku)**: Finnish course platform · Next.js 16, TypeScript, Prisma, PostgreSQL, custom JWT auth · [live](https://suomen-polku-app.vercel.app)
-- **[snowflake-data-engineering-pipeline](https://github.com/webdomain0126/snowflake-data-engineering-pipeline)**: Python and Snowflake ETL pipeline
-- **[crypto-ai-dashboard](https://github.com/webdomain0126/crypto-ai-dashboard)**: AI-powered crypto analytics with live market data
-- **[fastapi-flask-crud-journey](https://github.com/webdomain0126/fastapi-flask-crud-journey)**: REST CRUD APIs with FastAPI and Flask
-
-## How I work
+## 🛠️ How I work
 
 - Small, finished and tested beats big and unfinished
 - I don't trust a test until I've seen it fail
@@ -53,7 +36,7 @@ I built the backend for a platform used by UK restaurants: REST API, a MongoDB t
 
 ## 🧰 Toolbox
 
-**Backend:** Go · Rust · Node.js · Express · FastAPI · Flask · REST APIs
+**Backend:** Rust · Go · Node.js · Express · FastAPI · Flask · REST APIs · webhooks
 
 **Data:** PostgreSQL · Redis · Prisma · SQL · MongoDB · Snowflake · pandas
 
@@ -61,6 +44,8 @@ I built the backend for a platform used by UK restaurants: REST API, a MongoDB t
 
 **DevOps:** Docker · GitHub Actions · Linux/VPS · Vercel · Neon · Git
 
-## 📫 Contact
+## 🤝 Work with me
 
-[LinkedIn](https://linkedin.com/in/freelancertisa) · webdomain0126@gmail.com
+Open to remote backend roles and freelance work. Need reliable webhooks or background jobs in your product? I set up and integrate them, tested and documented.
+
+[LinkedIn](https://linkedin.com/in/freelancertisa) · [Fiverr](https://www.fiverr.com/tisa0126) · webdomain0126@gmail.com
