@@ -1,8 +1,8 @@
-<img src="banner.svg" alt="Tisa Akhter, Full-Stack Engineer: Go, Next.js, PostgreSQL, Redis" width="100%">
+<img src="banner.svg" alt="Tisa Akhter, Full-Stack Engineer: Rust, Go, Next.js" width="100%">
 
 ## Hi, I'm Tisa 👋
 
-**Backend engineer: I build reliable webhook and job systems in Rust and Go, and ship them tested.**
+**Full-stack engineer with a backend focus: I build reliable webhook and job systems in Rust and Go, and ship them tested.**
 
 Every project below is released, runs with one command, and has been publicly code-reviewed by experienced engineers on the Rust and Go forums. I care about software that is tested, measured, and honest about its trade-offs.
 
